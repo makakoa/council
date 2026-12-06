@@ -1,5 +1,12 @@
 node_modules
-.projectile
-*.min.js
-stylesheet.css
-npm-debug.log
+.next
+out
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+.env
+supabase/.temp
+supabase/.branches
+.DS_Store
+npm-debug.log*
