@@ -14,6 +14,7 @@ export type Vote = {
   voter_id: string | null;
   choice_index: number;
   is_ai: boolean;
-  reason: string | null;
+  ai_model: string | null;
+  ai_confidence: number | null;
   cast_at: string;
 };

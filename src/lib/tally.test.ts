@@ -19,7 +19,8 @@ const vote = (p: Partial<Vote>): Vote => ({
   voter_id: `u${nextId}`,
   choice_index: 0,
   is_ai: false,
-  reason: null,
+  ai_model: null,
+  ai_confidence: null,
   cast_at: "2026-01-01T00:00:10Z",
   ...p,
 });
@@ -40,7 +41,7 @@ describe("tally", () => {
   });
 
   it("keeps the AI vote out of human totals", () => {
-    const ai = vote({ voter_id: null, is_ai: true, choice_index: 2, reason: "Why not." });
+    const ai = vote({ voter_id: null, is_ai: true, choice_index: 2, ai_model: "typesafe/jev-1.14", ai_confidence: 0.7 });
     const t = tally(q, [ai]);
     expect(t.humanTotal).toBe(0);
     expect(t.aiVote).toBe(ai);

@@ -27,16 +27,17 @@ create table public.votes (
   question_id  bigint not null references public.questions (id) on delete cascade,
   -- null for the AI council member's vote
   voter_id     uuid default auth.uid() references auth.users (id) on delete cascade,
-  choice_index integer not null check (choice_index >= 0),
+  choice_index  integer not null check (choice_index >= 0),
   is_ai        boolean not null default false,
-  -- the AI's one-line explanation; humans don't leave one
-  reason       text check (char_length(reason) <= 280),
+  -- for the AI vote: which decision model picked, and how sure it was (0..1)
+  ai_model      text,
+  ai_confidence real check (ai_confidence between 0 and 1),
   -- set by trigger on every insert/update; a vote is "late" if cast_at > closes_at
   cast_at      timestamptz not null default now(),
 
   constraint votes_voter_kind check (
     (is_ai and voter_id is null)
-    or (not is_ai and voter_id is not null and reason is null)
+    or (not is_ai and voter_id is not null and ai_model is null and ai_confidence is null)
   ),
   constraint votes_one_per_voter unique (question_id, voter_id)
 );
